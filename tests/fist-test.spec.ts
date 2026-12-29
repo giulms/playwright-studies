@@ -42,6 +42,7 @@ test.fixme('Locator Syntax Rules', async ({ page }) => {
     page.locator(':text-is("Using the Grid")')
 })
 
+// Usar esses locators de preferencia
 test('Main locators', async ({ page }) => {
     await page.getByRole('button', { name: 'Sign in' }).first().click()
     await page.getByRole('textbox', { name: 'Email' }).first().fill('test@test.com')
@@ -55,4 +56,18 @@ test('Main locators', async ({ page }) => {
     await page.getByTestId('inputEmail1').fill('dataTestId@gmail.com')
 
     await page.getByTitle('IoT Dashboard').click()
+})
+
+// Posso usar essas duas formas para mapear um elemento pelo acenstral, mas a não comentada eu acho melhor
+test('Child elements', async ({ page }) => {
+    // await page.locator('nb-card').locator('nb-radio-group').locator(':text-is("Option 1")').click()
+    await page.locator('nb-card nb-radio-group :text-is("Option 2")').click()
+
+    // Posso também misturar os mapeamentos
+    await page.locator('nb-card').getByRole('button', { name: 'Sign in' }).first().click()
+
+
+    // ABORDAGEM RECOMANDADA APENAS EM ULTIMO CASO
+    // Posso buscar pelo index utilizando "nth". Nesse caso o botao de index (numero) 3 do campo 'nb-card'
+    await page.locator('nb-card').nth(3).getByRole('button').click()
 })
