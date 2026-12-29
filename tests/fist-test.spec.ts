@@ -1,4 +1,4 @@
-import { test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
 // Executa apenas uma vez antes de rodar a .spec
 // test.beforeAll(async () => {
@@ -70,4 +70,50 @@ test('Child elements', async ({ page }) => {
     // ABORDAGEM RECOMANDADA APENAS EM ULTIMO CASO
     // Posso buscar pelo index utilizando "nth". Nesse caso o botao de index (numero) 3 do campo 'nb-card'
     await page.locator('nb-card').nth(3).getByRole('button').click()
+})
+
+test('Parent elements', async ({ page }) => {
+    //DIFERENTES FORMAS DE USAR
+    // await page.locator('nb-card', {hasText: 'Using the Grid'}).getByRole('button').click()
+    await page.locator('nb-card').filter({hasText: 'Using the Grid'}).getByRole('button').click()
+
+    // Usando o ".." eu volto um nivel para mapeamento pelo xPath
+    await page.getByText('Using the Grid').locator('..').getByRole('button').click()
+})
+
+test('Reusing locators', async ({ page }) => {
+    const basicFormSection = page.locator('nb-card', {hasText: 'basic form'})
+    const emailInputField = basicFormSection.getByLabel('Email')
+
+    await emailInputField.fill('test@test.com')
+    await basicFormSection.getByLabel('Password').fill('playwright')
+    await basicFormSection.locator('nb-checkbox').click()
+    await basicFormSection.getByRole('button').click()
+
+    await expect(emailInputField).toHaveValue('test@test.com')
+})
+
+test('Extract values', async ({ page }) => {
+    // Essa é a forma de extrair um texto da pagina
+    const basicFormSection = page.locator('nb-card', {hasText: 'basic form'})
+    const submitButonText =  await basicFormSection.getByRole('button').textContent()
+    console.log(submitButonText)
+    // Assertion para validar o valor
+    expect(submitButonText).toEqual('Submit')
+
+    // Extrair varios valores da tela
+    const allRadioButtonValues = await page.locator('nb-radio').allTextContents()
+    console.log(allRadioButtonValues)
+    // Assertion para validar se contem um valor no array
+    expect(allRadioButtonValues).toContain('Option 1')
+
+    // Captura um valor preenchido de um input (textbox)
+    const emailField = basicFormSection.getByRole('textbox', {name: 'Email'})
+    await emailField.fill('test@test.com')
+    const emailFielValue = await emailField.inputValue()
+    console.log(emailFielValue)
+
+    // Captura o valor do placeholder do mapeamento 'emailField'
+    const emailPlaceHolder = await emailField.getAttribute('placeholder')
+    console.log(emailPlaceHolder)
 })
