@@ -9,38 +9,50 @@ import { test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
     await page.goto('https://playground.bondaracademy.com/')
+    await page.getByText('Forms').click()
+    await page.getByText('Form Layouts').click()
 })
 
-//Consegue separar os testes em suites
-test.describe('suite 1', () => {
-    test.beforeEach(async ({ page }) => {
-        await page.getByText('Forms').click()
-    })
+test.fixme('Locator Syntax Rules', async ({ page }) => {
+    // find by Tag
+    page.locator('input')
 
+    // find by ID
+    page.locator('#inputEmail1')
 
-    test('Go to Form Layouts', async ({ page }) => {
-        await page.getByText('Form Layouts').click()
-    })
+    //find by class value
+    page.locator('.shape-rectangle')
 
-    test('Go to Datepicker', async ({ page }) => {
-        await page.getByText('Datepicker').click()
-    })
+    //find by any attribute
+    page.locator('[placeholder="Email"]')
 
+    //find by full class value
+    page.locator('[class="input-full-width size-medium status-basic shape-rectangle nb-transition"]')
+
+    //find by several selectors
+    page.locator('input[placeholder="Email"][nbinput]')
+
+    //find by Xpath (NOT RECOMMENDED)
+    page.locator('//*[@id="inputEmail1"]')
+
+    //find by partial text match
+    page.locator(':text("Using")')
+
+    //find by exact text match
+    page.locator(':text-is("Using the Grid")')
 })
 
-// Posso usar o ".skip" para pular ou também o ".fixme" para avisar que está quebrado
-test.describe.skip('suite 2', () => {
-    test.beforeEach(async ({ page }) => {
-        await page.getByText('Charts').click()
-    })
+test('Main locators', async ({ page }) => {
+    await page.getByRole('button', { name: 'Sign in' }).first().click()
+    await page.getByRole('textbox', { name: 'Email' }).first().fill('test@test.com')
 
+    await page.getByLabel('Email').first().fill('test@test.com2')
 
-    test('this is a first test', async ({ page }) => {
-        await page.getByText('Form Layouts').click()
-    })
+    await page.getByPlaceholder('Jane Doe').fill('Giu Muniz')
 
-    test('this is a first test to datepicker', async ({ page }) => {
-        await page.getByText('Datepicker').click()
-    })
+    await page.getByText('Submit').first().click()
 
+    await page.getByTestId('inputEmail1').fill('dataTestId@gmail.com')
+
+    await page.getByTitle('IoT Dashboard').click()
 })
