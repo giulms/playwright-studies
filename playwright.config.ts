@@ -12,6 +12,13 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  // limite de tempo para cada teste. (Se um teste ultrapassar o limite, ele falha; os outros testes ainda podem rodar.)
+  // timeout: 4000,
+  // limite de tempo para a execução inteira do Playwright. (Quando o tempo total acaba, a execução é interrompida, mesmo que ainda existam testes pendentes.)
+  globalTimeout: 6000,
+  expect: {
+    timeout: 6000
+  },
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -25,6 +32,7 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    actionTimeout: 5000,
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 

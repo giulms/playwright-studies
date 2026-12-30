@@ -7,10 +7,13 @@ import { expect, test } from '@playwright/test'
 //     Conectar a algum recurso
 // })
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
     await page.goto('https://playground.bondaracademy.com/')
     await page.getByText('Forms').click()
     await page.getByText('Form Layouts').click()
+
+    // Sobrescreve o timeout padrao da spec inteira
+    testInfo.setTimeout(testInfo.timeout + 3000)
 })
 
 test.fixme('Locator Syntax Rules', async ({ page }) => {
@@ -119,6 +122,13 @@ test('Extract values', async ({ page }) => {
 })
 
 test('Assertion', async ({ page }) => {
+    // Seto o timeout do teste inteiro sobrescrevendo apenas nesse teste o timeout
+    // test.setTimeout(12000)
+
+    // Aumenta em 3x o tempo de timeout definido da config para esse teste
+    // test.slow()
+
+
     const basicFormSectionButton = page.locator('nb-card', {hasText: 'basic form'}).getByRole('button')
 
     // Generic assertion (Aqui voce adiciona um valor na esquerda e compara com o da direita)
@@ -133,5 +143,7 @@ test('Assertion', async ({ page }) => {
 
     // Soft assertion (Aqui se falhar voce pode continuar o teste )
     await expect.soft(basicFormSectionButton).toHaveText('Submit')
-    await basicFormSectionButton.click()
+
+    // Posso definir o timeout direto no campo click() e ele vai sobrescrever o timeout padrao do config.ts
+    await basicFormSectionButton.click({timeout: 4000})
 })
