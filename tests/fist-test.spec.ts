@@ -117,3 +117,21 @@ test('Extract values', async ({ page }) => {
     const emailPlaceHolder = await emailField.getAttribute('placeholder')
     console.log(emailPlaceHolder)
 })
+
+test('Assertion', async ({ page }) => {
+    const basicFormSectionButton = page.locator('nb-card', {hasText: 'basic form'}).getByRole('button')
+
+    // Generic assertion (Aqui voce adiciona um valor na esquerda e compara com o da direita)
+    const value= 5
+    expect(value).toEqual(5)
+
+    const submitButonText =  await basicFormSectionButton.textContent()
+    expect(submitButonText).toEqual('Submit')
+
+    // Locator assertion (Aqui voce precisa adicionar um locator na esquerda)
+    await expect(basicFormSectionButton).toHaveText('Submit')
+
+    // Soft assertion (Aqui se falhar voce pode continuar o teste )
+    await expect.soft(basicFormSectionButton).toHaveText('Submit')
+    await basicFormSectionButton.click()
+})
