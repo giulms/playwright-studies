@@ -147,3 +147,10 @@ test('Assertion', async ({ page }) => {
     // Posso definir o timeout direto no campo click() e ele vai sobrescrever o timeout padrao do config.ts
     await basicFormSectionButton.click({timeout: 4000})
 })
+
+test('Generated test', async ({ page }) => {
+    await page.getByRole('textbox', { name: 'Email address' }).fill('test@test.com')
+    // Se quiser continuar um teste daqui posso utilizar a 'tool' (extensão) "Record at cursor"
+
+    // Posso utilizar também a 'tool' (extensão) "Record new" para criar um novo test case
+})
